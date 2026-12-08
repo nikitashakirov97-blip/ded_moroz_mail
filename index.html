@@ -15,7 +15,7 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
 
-/* Подключаем вашу фоновую картинку и затемняем её для читаемости */
+/* Фон: затемнение ослаблено до 30% */
 body{
   margin:0;
   color:var(--ink);
@@ -24,7 +24,7 @@ body{
   overflow-x:hidden;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  background-image: linear-gradient(rgba(13, 23, 51, 0.75), rgba(13, 23, 51, 0.75)), url('bg.jpg');
+  background-image: linear-gradient(rgba(13, 23, 51, 0.3), rgba(13, 23, 51, 0.3)), url('bg.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -33,14 +33,24 @@ body{
 
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 h1,h2,.hand{font-family:"Marck Script","Segoe Script",cursive;font-weight:400}
-h1{font-size:clamp(40px,11vw,66px);line-height:1.02;margin:6px 0 16px;color:var(--red);text-shadow: 2px 2px 8px rgba(0,0,0,0.8);}
+
+/* Красный заголовок с белой обводкой и тенью, чтобы читался на любом фоне */
+h1{
+  font-size:clamp(40px,11vw,66px);
+  line-height:1.02;
+  margin:6px 0 16px;
+  color:var(--red);
+  text-shadow: 0 0 10px #fff, 2px 2px 6px rgba(0,0,0,0.8);
+}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1{color:#ff8e93}}
 :root[data-theme="dark"] h1{color:#ff8e93}
-h2{font-size:36px;line-height:1.1;margin:0 0 18px;color:#fff;text-shadow: 2px 2px 6px rgba(0,0,0,0.8);}
+
+/* Белые заголовки с сильной тенью */
+h2{font-size:36px;line-height:1.1;margin:0 0 18px;color:#fff;text-shadow: 2px 2px 6px rgba(0,0,0,0.9);}
 p{margin:0 0 14px}
 
-/* Текст поверх фона сделан белым с тенью */
-.lead{font-size:19px;color:#ffffff;text-shadow: 1px 1px 6px rgba(0,0,0,0.9);}
+/* Белый текст с усиленной тенью */
+.lead{font-size:19px;color:#ffffff;text-shadow: 2px 2px 5px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.7);}
 
 #lights{position:relative;height:54px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Cpath d='M0 6Q30 38 60 6' fill='none' stroke='%23346' stroke-width='2'/%3E%3C/svg%3E") repeat-x}
 #lights i{position:absolute;top:24px;width:14px;height:20px;border-radius:50% 50% 55% 55%;animation:tw 2.4s ease-in-out infinite}
@@ -66,7 +76,9 @@ p{margin:0 0 14px}
 .sign{font-family:"Marck Script",cursive;font-size:28px;color:var(--green);margin:16px 0 0!important}
 .seal{position:absolute;right:20px;bottom:-22px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e04650,#9d1a24);color:#f8dfae;display:grid;place-items:center;font:700 22px Georgia,serif;box-shadow:0 4px 8px rgba(0,0,0,.35);z-index:2}
 .tag{position:absolute;left:-6px;top:-14px;background:var(--gold);color:#3b2a06;font-size:14px;padding:4px 12px;border-radius:4px;transform:rotate(-4deg);z-index:2}
-.note{font-size:14px;color:#e0e0e0;text-align:center;margin-top:30px;text-shadow: 1px 1px 4px rgba(0,0,0,0.9);}
+
+/* Заметка под письмом (белая с тенью) */
+.note{font-size:14px;color:#fff;text-align:center;margin-top:30px;text-shadow: 2px 2px 5px rgba(0,0,0,0.9);}
 
 /* Блок со скачиванием */
 .downloads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
@@ -76,7 +88,7 @@ p{margin:0 0 14px}
 .dl-btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;transition:background .2s}
 .dl-btn:hover{background:#17503b}
 
-/* Делаем переход и секции прозрачными/полупрозрачными, чтобы был виден фон */
+/* Прозрачные секции для фона */
 .drift{display:none}
 .snowfield{background:transparent;padding:30px 0 50px}
 
@@ -90,10 +102,12 @@ p{margin:0 0 14px}
 .hit{position:absolute;right:14px;bottom:10px;background:var(--gold);color:#3b2a06;font-size:12px;padding:2px 10px;border-radius:99px}
 .plan span{max-width:calc(100% - 60px)}
 
+/* Шаги */
 .steps{list-style:none;margin:0;padding:0}
-.steps li{display:flex;gap:14px;align-items:center;margin-bottom:14px;background:rgba(255,255,255,0.9);padding:12px;border-radius:12px;color:#1d2b4f;}
+.steps li{display:flex;gap:14px;align-items:center;margin-bottom:14px;background:rgba(255,255,255,0.9);padding:12px;border-radius:12px;color:#1d2b4f;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
 .steps em{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#3b2a06;display:grid;place-items:center;font:700 20px Georgia,serif;font-style:normal}
 
+/* Форма */
 form{background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--red);border-radius:14px;padding:22px 20px;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
 label{display:block;font-weight:700;margin:16px 0 6px;font-size:16px}
 label small{font-weight:400;color:var(--mute)}
@@ -104,7 +118,8 @@ textarea{min-height:84px;resize:vertical}
 #msg{margin-top:14px;color:var(--green);font-size:15px;font-weight:bold;}
 section{margin-bottom:44px}
 
-footer{background:transparent;text-align:center;font-size:14px;color:#ffffff;padding:6px 20px 40px;text-shadow: 1px 1px 6px rgba(0,0,0,0.9);}
+/* Подвал (белый с тенью) */
+footer{background:transparent;text-align:center;font-size:14px;color:#ffffff;padding:6px 20px 40px;text-shadow: 2px 2px 5px rgba(0,0,0,0.9);}
 footer .trees{font-size:30px;letter-spacing:6px}
 @media (max-width:600px){.downloads{grid-template-columns:1fr}}
 </style>
