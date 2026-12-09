@@ -111,6 +111,12 @@ section{margin-bottom:44px}
 #templates h2 {color: #ffffff !important;text-shadow: 2px 2px 6px rgba(0,0,0,0.9) !important;}
 #templates .lead {color: #ffffff !important;text-shadow: 2px 2px 5px rgba(0,0,0,0.9) !important;}
 
+/* Блок оплаты */
+.pay-box {background: #e8f5e9; border: 2px dashed #4caf50; border-radius: 12px; padding: 16px; margin-top: 20px; display: none; text-align: left;}
+.pay-box h3 {margin: 0 0 10px 0; color: #2e7d32; font-family: Georgia, serif; font-size: 18px;}
+.pay-box p {margin: 0 0 8px 0; font-size: 15px; color: #1d2b4f;}
+.pay-card {background: #fff; border: 1px solid #ccc; padding: 8px 12px; border-radius: 6px; font-weight: bold; font-size: 18px; display: inline-block; margin: 5px 0 15px 0; user-select: all;}
+
 footer{background:transparent;text-align:center;font-size:14px;color:#ffffff;padding:6px 20px 40px;text-shadow: 2px 2px 5px rgba(0,0,0,0.9);}
 footer .trees{font-size:30px;letter-spacing:6px}
 
@@ -167,16 +173,16 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <h2>Что можно выбрать</h2>
 <div class="plans">
 <div class="plan p1"><div class="ico">✉️</div><div class="price">199 ₽</div><b>Письмо-ответ</b><span>PDF с грамотой, можно распечатать</span></div>
-<div class="plan p2"><div class="ico">📞</div><div class="price">349 ₽</div><b>Звонок Деду Морозу</b><span>Личный звонок Дедушке с поздравлением</span><div class="hit">Выбирают чаще</div></div>
+<div class="plan p2"><div class="ico">📞</div><div class="price">349 ₽</div><b>Звонок Деду Морозу</b><span>Ребёнок звонит Деду Морозу по телефону</span><div class="hit">Выбирают чаще</div></div>
 </div>
 </section>
 
 <section>
 <h2>Как это работает</h2>
 <ol class="steps">
-<li><em>1</em><span>Заполните форму ниже и нажмите «Отправить заявку».</span></li>
-<li><em>2</em><span>Вам на почту придет ответ с реквизитами для оплаты (СБП или карта).</span></li>
-<li><em>3</em><span>После оплаты пришлите чек и фото письма/рисунка. Поздравление придёт в течение суток. Если выбран тариф «Звонок», мы согласуем с вами время и пришлём номер Деда Мороза <b>+7 (993) 368-01-76</b>.</span></li>
+<li><em>1</em><span>Заполните форму ниже, выберите тариф и нажмите «Отправить заявку».</span></li>
+<li><em>2</em><span>Переведите сумму по указанным реквизитам (Т-Банк).</span></li>
+<li><em>3</em><span>После оплаты мы пришлём вам на почту готовое письмо или номер для звонка Деду Морозу в течение суток.</span></li>
 </ol>
 </section>
 
@@ -202,9 +208,19 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <textarea id="letter" placeholder="В этом году я хотел(а) попросить..."></textarea>
 <label class="opt"><input type="checkbox" id="nogift"> Не упоминать подарки</label>
 <label>Тариф</label>
-<label class="opt"><input type="radio" name="plan" value="Письмо-ответ, 199 ₽" checked> Письмо-ответ, 199 ₽</label>
-<label class="opt"><input type="radio" name="plan" value="Звонок от Деда Мороза, 349 ₽"> Звонок от Деда Мороза, 349 ₽</label>
+<label class="opt"><input type="radio" name="plan" value="Письмо-ответ, 199 ₽" checked onchange="togglePayBox()"> Письмо-ответ, 199 ₽</label>
+<label class="opt"><input type="radio" name="plan" value="Звонок Деду Морозу, 349 ₽" onchange="togglePayBox()"> Звонок Деду Морозу, 349 ₽</label>
 <label class="opt"><input type="checkbox" id="agree" required> Согласен на обработку данных ребёнка для создания поздравления. Файлы удаляются через 30 дней.</label>
+
+<!-- Блок с оплатой появляется при выборе тарифа -->
+<div class="pay-box" id="payBox">
+  <h3>Шаг 2: Оплата</h3>
+  <p>Пожалуйста, переведите <b id="payAmount">199</b> ₽ на карту Т-Банк по номеру телефона:</p>
+  <div class="pay-card">8 922 338-56-04</div>
+  <p style="font-size: 13px; color: #555;">(Получатель: Никита Ш.)</p>
+  <p>После перевода обязательно нажмите кнопку ниже, чтобы мы получили вашу заявку и проверили оплату.</p>
+</div>
+
 <button class="btn" type="submit" id="submitBtn">Отправить заявку</button>
 <div id="msg" role="status"></div>
 </form>
@@ -217,6 +233,25 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <script>
 // Ссылка от Formspree
 var FORMSPREE_URL = "https://formspree.io/f/xrpkegke";
+
+// Функция для показа блока оплаты и изменения суммы
+function togglePayBox() {
+    var plan = document.querySelector('input[name="plan"]:checked').value;
+    var payBox = document.getElementById("payBox");
+    var payAmount = document.getElementById("payAmount");
+    
+    payBox.style.display = "block";
+    if (plan.includes("349")) {
+        payAmount.textContent = "349";
+    } else {
+        payAmount.textContent = "199";
+    }
+}
+
+// Показываем блок оплаты сразу при загрузке страницы (так как первый тариф выбран по умолчанию)
+document.addEventListener("DOMContentLoaded", function() {
+    togglePayBox();
+});
 
 (function(){
   var cols=["#ff5a5f","#ffd24a","#4fd08a","#5aa9ff"], L=document.getElementById("lights"), t;
@@ -269,7 +304,7 @@ document.getElementById("f").addEventListener("submit", function(e){
   })
   .then(response => {
     if (response.ok) {
-      msg.innerHTML = "Заявка успешно отправлена!<br><br>В ближайшее время мы пришлём реквизиты для оплаты на указанную вами почту. Пожалуйста, проверяйте папку «Спам».";
+      msg.innerHTML = "Заявка успешно отправлена!<br><br>Мы проверим оплату и вышлем готовое письмо (или номер для звонка) на указанную вами почту. Пожалуйста, проверяйте папку «Спам».";
       btn.textContent = "Заявка отправлена!";
     } else {
       response.json().then(data => {
