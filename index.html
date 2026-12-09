@@ -61,9 +61,9 @@ p{margin:0 0 14px}
 .count{display:inline-block;background:var(--green);color:#fff;border-radius:99px;padding:6px 18px;font-size:16px;margin-bottom:12px;box-shadow:0 4px 10px rgba(0,0,0,0.3);}
 .btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:99px;padding:15px 30px;font:700 18px/1 Georgia,serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #8f1f28;transition:transform .15s,box-shadow .15s;margin-top:10px;}
 .btn:hover{transform:translateY(3px);box-shadow:0 3px 0 #8f1f28}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* ОБНОВЛЕННЫЙ БЛОК ПИСЬМА */
+/* БЛОК ПИСЬМА */
 .letter{
   position:relative;
   background: url('letter_bg.jpg') no-repeat center center;
@@ -126,7 +126,8 @@ p{margin:0 0 14px}
 form{background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--red);border-radius:14px;padding:22px 20px;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
 label{display:block;font-weight:700;margin:16px 0 6px;font-size:16px}
 label small{font-weight:400;color:var(--mute)}
-input[type=text],input[type=number],input[type=email],input[type=tel],textarea{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font:16px/1.4 Georgia,serif;background:var(--sky2);color:var(--ink)}
+input[type=text],input[type=number],input[type=email],input[type=tel],textarea,select{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font:16px/1.4 Georgia,serif;background:var(--sky2);color:var(--ink)}
+select{cursor: pointer; appearance: auto;}
 textarea{min-height:84px;resize:vertical}
 .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
 .opt input{margin-top:6px}
@@ -242,8 +243,25 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <section id="order">
 <h2>Заказать</h2>
 <form id="f">
-<label for="clientemail">Ваша почта для связи <small>чтобы мы могли ответить</small></label>
+<label for="clientemail">Ваша почта для связи <small>обязательно проверьте её</small></label>
 <input type="email" id="clientemail" required placeholder="example@mail.ru">
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+  <div>
+    <label for="phone">Номер телефона <small>для связи</small></label>
+    <input type="tel" id="phone" required placeholder="+7 (999) 000-00-00">
+  </div>
+  <div>
+    <label for="messenger">Удобный мессенджер</label>
+    <select id="messenger">
+      <option value="WhatsApp">WhatsApp</option>
+      <option value="Telegram">Telegram</option>
+      <option value="MAX">MAX</option>
+      <option value="ВКонтакте">ВКонтакте</option>
+      <option value="Только звонок/СМС">Только звонок/СМС</option>
+    </select>
+  </div>
+</div>
 
 <label for="name">Имя ребёнка <small>и как его зовут дома</small></label>
 <input type="text" id="name" required placeholder="Например: Саша, Сашенька">
@@ -335,6 +353,8 @@ document.getElementById("f").addEventListener("submit", function(e){
 
   var formData = new FormData();
   formData.append("Почта клиента", document.getElementById("clientemail").value);
+  formData.append("Телефон", document.getElementById("phone").value);
+  formData.append("Мессенджер", document.getElementById("messenger").value);
   formData.append("Имя ребёнка", document.getElementById("name").value);
   formData.append("Возраст", document.getElementById("age").value);
   formData.append("Увлечения", document.getElementById("hob").value);
@@ -353,7 +373,7 @@ document.getElementById("f").addEventListener("submit", function(e){
   })
   .then(response => {
     if (response.ok) {
-      msg.innerHTML = "Заявка успешно отправлена!<br><br>Мы проверим оплату и вышлем готовое письмо (или номер для звонка) на указанную вами почту. Пожалуйста, проверяйте папку «Спам».";
+      msg.innerHTML = "Заявка успешно отправлена!<br><br>Мы проверим оплату и свяжемся с вами в выбранном мессенджере (или пришлём письмо на почту).";
       btn.textContent = "Заявка отправлена!";
     } else {
       response.json().then(data => {
