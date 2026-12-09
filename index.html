@@ -61,9 +61,9 @@ p{margin:0 0 14px}
 .count{display:inline-block;background:var(--green);color:#fff;border-radius:99px;padding:6px 18px;font-size:16px;margin-bottom:12px;box-shadow:0 4px 10px rgba(0,0,0,0.3);}
 .btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:99px;padding:15px 30px;font:700 18px/1 Georgia,serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #8f1f28;transition:transform .15s,box-shadow .15s;margin-top:10px;}
 .btn:hover{transform:translateY(3px);box-shadow:0 3px 0 #8f1f28}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* НОВЫЙ БЛОК ПИСЬМА (просто картинка) */
+/* БЛОК ПИСЬМА (картинка) */
 .letter{
   position:relative;
   margin: 40px auto 10px;
@@ -74,22 +74,13 @@ p{margin:0 0 14px}
   border-radius: 8px;
   transition: transform .3s;
 }
-.letter:hover{
-  transform: translateY(-3px);
-}
-.letter img{
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 8px;
-  border: 4px solid #fff;
-}
-
+.letter:hover{ transform: translateY(-3px); }
+.letter img{ width: 100%; height: auto; display: block; border-radius: 8px; border: 4px solid #fff; }
 .tag{position:absolute;left:-10px;top:-16px;background:var(--gold);color:#3b2a06;font-size:14px;padding:6px 14px;border-radius:4px;transform:rotate(-4deg);z-index:2;box-shadow: 2px 2px 5px rgba(0,0,0,0.2);}
 
 .note{font-size:14px;color:#fff;text-align:center;margin-top:20px;text-shadow: 2px 2px 5px rgba(0,0,0,0.9);}
 
-/* БЛАНКИ: РОВНО 2 КОЛОНКИ */
+/* БЛАНКИ */
 .downloads{display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin:0 auto; max-width:600px; justify-content:center;}
 .dl-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.3); display:flex; flex-direction:column; justify-content:space-between;}
 .dl-card img{width:100%;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.1);margin-bottom:12px;display:block; object-fit:cover;}
@@ -105,19 +96,19 @@ p{margin:0 0 14px}
 .plan{position:relative;border-radius:14px;padding:18px 20px 18px 84px;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column;}
 .plan .ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:38px;background:rgba(255,255,255,.22);width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
 .plan b{display:block;font-size:22px; padding-right: 80px; line-height: 1.2; margin-bottom: 4px;}
-.plan span{display:block;opacity:.92;font-size:15px; max-width: 100%;}
+.plan span{display:block;opacity:.92;font-size:15px; max-width: 100%; line-height: 1.4;}
 .plan .price{position:absolute;right:20px;top:18px;font:700 22px Georgia,serif;}
-
-/* Плашка аккуратно под ценой */
 .hit{position:absolute;right:20px;top:50px;background:var(--gold);color:#3b2a06;font-size:11px;padding:3px 8px;border-radius:99px;font-weight: bold; white-space: nowrap;}
-
 .p1{background:#2c6fb3}.p2{background:var(--green)}
 
 .steps{list-style:none;margin:0;padding:0}
-.steps li{display:flex;gap:14px;align-items:center;margin-bottom:14px;background:rgba(255,255,255,0.9);padding:12px;border-radius:12px;color:#1d2b4f;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
-.steps em{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#3b2a06;display:grid;place-items:center;font:700 20px Georgia,serif;font-style:normal}
+.steps li{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;background:rgba(255,255,255,0.9);padding:12px;border-radius:12px;color:#1d2b4f;box-shadow:0 4px 10px rgba(0,0,0,0.2); font-size: 16px; line-height: 1.5;}
+.steps em{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#3b2a06;display:grid;place-items:center;font:700 20px Georgia,serif;font-style:normal; margin-top: 2px;}
 
 form{background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--red);border-radius:14px;padding:22px 20px;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+.contact-before{text-align: center; font-size: 15px; margin-bottom: 15px; color: #fff; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);}
+.contact-before a {color: var(--gold); font-weight: bold; text-decoration: none;}
+
 label{display:block;font-weight:700;margin:16px 0 6px;font-size:16px}
 label small{font-weight:400;color:var(--mute)}
 input[type=text],input[type=number],input[type=email],input[type=tel],textarea,select{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font:16px/1.4 Georgia,serif;background:var(--sky2);color:var(--ink)}
@@ -125,7 +116,7 @@ select{cursor: pointer; appearance: auto;}
 textarea{min-height:84px;resize:vertical}
 .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
 .opt input{margin-top:6px}
-#msg{margin-top:14px;color:var(--green);font-size:15px;font-weight:bold;}
+#msg{margin-top:14px;color:var(--green);font-size:15px;font-weight:bold; line-height: 1.5;}
 section{margin-bottom:44px}
 
 #templates h2 {color: #ffffff !important;text-shadow: 2px 2px 6px rgba(0,0,0,0.9) !important;}
@@ -134,7 +125,12 @@ section{margin-bottom:44px}
 .pay-box {background: #e8f5e9; border: 2px dashed #4caf50; border-radius: 12px; padding: 16px; margin-top: 20px; display: none; text-align: left;}
 .pay-box h3 {margin: 0 0 10px 0; color: #2e7d32; font-family: Georgia, serif; font-size: 18px;}
 .pay-box p {margin: 0 0 8px 0; font-size: 15px; color: #1d2b4f;}
-.pay-card {background: #fff; border: 1px solid #ccc; padding: 8px 12px; border-radius: 6px; font-weight: bold; font-size: 18px; display: inline-block; margin: 5px 0 15px 0; user-select: all;}
+.pay-card {background: #fff; border: 1px solid #ccc; padding: 8px 12px; border-radius: 6px; font-weight: bold; font-size: 18px; display: inline-block; margin: 5px 0 10px 0; user-select: all;}
+
+/* Политика конфиденциальности */
+.privacy-details {margin-top: 15px; font-size: 14px; background: var(--sky2); padding: 10px; border-radius: 8px; border: 1px solid var(--line);}
+.privacy-details summary {cursor: pointer; color: var(--green); font-weight: bold;}
+.privacy-details p {margin-top: 10px; font-size: 13px; line-height: 1.4; color: var(--mute);}
 
 footer{background:transparent;text-align:center;font-size:14px;color:#ffffff;padding:6px 20px 40px;text-shadow: 2px 2px 5px rgba(0,0,0,0.9);}
 footer .trees{font-size:30px;letter-spacing:6px}
@@ -155,7 +151,6 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <p class="lead">Пришлите письмо или рисунок и расскажите о ребёнке. Дедушка Мороз напишет личный ответ по имени, вспомнит увлечения и похвалит за успехи за год.</p>
 <a class="btn" href="#order">Заказать чудо</a>
 
-<!-- БЛОК ПРИМЕРА ПИСЬМА -->
 <div class="letter">
   <div class="tag">Пример ответа</div>
   <img src="example_letter.jpg" alt="Пример письма от Деда Мороза">
@@ -190,14 +185,14 @@ footer .trees{font-size:30px;letter-spacing:6px}
     <div class="ico">✉️</div>
     <div class="price">199 ₽</div>
     <b>Письмо-ответ</b>
-    <span>PDF с грамотой, можно распечатать</span>
+    <span>PDF-файл с красивой грамотой. Вы сможете распечатать его и положить под ёлку.</span>
   </div>
   
   <div class="plan p2">
     <div class="ico">📞</div>
     <div class="price">349 ₽</div>
     <b>Звонок Деду Морозу</b>
-    <span>Ребёнок звонит Деду Морозу и слушает поздравление</span>
+    <span>В назначенное время ребёнок звонит по номеру и слушает личное аудиопоздравление от Деда Мороза с его именем.</span>
     <div class="hit">Выбирают чаще</div>
   </div>
 </div>
@@ -208,12 +203,13 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <ol class="steps">
 <li><em>1</em><span>Заполните форму ниже, выберите тариф и нажмите «Отправить заявку».</span></li>
 <li><em>2</em><span>Переведите сумму по указанным реквизитам (Т-Банк).</span></li>
-<li><em>3</em><span>После оплаты мы пришлём вам на почту готовое письмо или номер для звонка Деду Морозу в течение суток.</span></li>
+<li><em>3</em><span>После проверки оплаты мы пришлём вам письмо на почту. <b>В ответ на это письмо просто прикрепите фото рисунка или письма ребёнка</b> (если оно есть).</span></li>
 </ol>
 </section>
 
 <section id="order">
 <h2>Заказать</h2>
+<p class="contact-before">Есть вопросы до заказа? Напишите нам: <a href="mailto:nik.shak.01@mail.ru">nik.shak.01@mail.ru</a></p>
 <form id="f">
 <label for="clientemail">Ваша почта для связи <small>обязательно проверьте её</small></label>
 <input type="email" id="clientemail" required placeholder="example@mail.ru">
@@ -253,13 +249,20 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <label>Тариф</label>
 <label class="opt"><input type="radio" name="plan" value="Письмо-ответ, 199 ₽" checked onchange="togglePayBox()"> Письмо-ответ, 199 ₽</label>
 <label class="opt"><input type="radio" name="plan" value="Звонок Деду Морозу, 349 ₽" onchange="togglePayBox()"> Звонок Деду Морозу, 349 ₽</label>
-<label class="opt"><input type="checkbox" id="agree" required> Согласен на обработку данных ребёнка для создания поздравления. Файлы удаляются через 30 дней.</label>
+
+<!-- Политика конфиденциальности -->
+<details class="privacy-details">
+  <summary>Политика обработки персональных данных</summary>
+  <p>Отправляя форму, вы даете согласие на обработку персональных данных (ваша почта, телефон, имя и возраст ребёнка) исключительно для подготовки и отправки новогоднего поздравления. Данные не передаются третьим лицам. Все файлы и личная информация удаляются из нашей базы в течение 30 дней после оказания услуги. Вы можете отозвать согласие, написав нам на почту.</p>
+</details>
+
+<label class="opt" style="margin-top: 15px;"><input type="checkbox" id="agree" required> Согласен на обработку данных ребёнка для создания поздравления.</label>
 
 <div class="pay-box" id="payBox">
   <h3>Шаг 2: Оплата</h3>
   <p>Пожалуйста, переведите <b id="payAmount">199</b> ₽ на карту Т-Банк по номеру телефона:</p>
   <div class="pay-card">8 922 338-56-04</div>
-  <p style="font-size: 13px; color: #555;">(Получатель: Никита Ш.)</p>
+  <p style="font-size: 13px; color: #555;">(Получатель: Никита Ш. — самозанятый. Официальный чек будет выслан вам на почту после подтверждения оплаты).</p>
   <p>После перевода обязательно нажмите кнопку ниже, чтобы мы получили вашу заявку и проверили оплату.</p>
 </div>
 
@@ -345,7 +348,7 @@ document.getElementById("f").addEventListener("submit", function(e){
   })
   .then(response => {
     if (response.ok) {
-      msg.innerHTML = "Заявка успешно отправлена!<br><br>Мы проверим оплату и свяжемся с вами в выбранном мессенджере (или пришлём письмо на почту).";
+      msg.innerHTML = "Заявка успешно отправлена!<br><br>Мы проверим оплату, вышлем вам чек и письмо на указанную почту. <b>В ответ на это письмо прикрепите, пожалуйста, фото письма или рисунка ребёнка.</b>";
       btn.textContent = "Заявка отправлена!";
     } else {
       response.json().then(data => {
