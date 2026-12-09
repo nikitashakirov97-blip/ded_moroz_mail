@@ -24,7 +24,8 @@ body{
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
   background-image: linear-gradient(rgba(13, 23, 51, 0.3), rgba(13, 23, 51, 0.3)), url('bg.jpg');
-  background-size: cover;
+  /* ИЗМЕНЕНО: фон теперь уменьшен и не зумится */
+  background-size: 100% auto;
   background-position: center top;
   background-attachment: scroll;
   background-repeat: no-repeat;
@@ -70,40 +71,40 @@ p{margin:0 0 14px}
   background-size: contain; 
   background-color: #eaddcb;
   border-radius:8px;
-  padding: 40px 24px;
+  padding: 40px 20px;
   margin:44px auto 10px;
   max-width:560px;
-  min-height: 700px;
+  min-height: 650px;
   display: flex;
   align-items: center;
-  text-align:left;
+  justify-content: center;
   box-shadow:0 15px 35px rgba(10,20,60,.5);
   border: 4px solid #fff;
   transition:transform .3s;
 }
 .letter:hover{transform:translateY(-3px)}
 .letter-content {
-  background: rgba(255, 255, 255, 0.9); 
-  padding: 30px;
+  background: rgba(255, 255, 255, 0.92); 
+  padding: 25px 30px;
   border-radius: 8px;
   color: #2b2b2b;
   font-family: Georgia, serif;
-  width: 100%;
-  margin: 0 auto;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  width: 85%; 
+  max-width: 420px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
-.letter p{margin:0 0 12px;line-height:1.6;}
+.letter p{margin:0 0 12px;line-height:1.5; font-size: 16px;}
 .letter .hello{font-family:"Marck Script",cursive;font-size:32px;color:var(--red);margin-bottom:12px;}
 .sign{font-family:"Marck Script",cursive;font-size:28px;color:var(--green);margin:16px 0 0!important;}
 .tag{position:absolute;left:-10px;top:-16px;background:var(--gold);color:#3b2a06;font-size:14px;padding:6px 14px;border-radius:4px;transform:rotate(-4deg);z-index:2;box-shadow: 2px 2px 5px rgba(0,0,0,0.2);}
 
 .note{font-size:14px;color:#fff;text-align:center;margin-top:30px;text-shadow: 2px 2px 5px rgba(0,0,0,0.9);}
 
-/* СЕТКА БЛАНКОВ */
-.downloads{display:grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap:16px; margin-top:20px;}
+/* СЕТКА БЛАНКОВ (2 шт) */
+.downloads{display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:16px; margin-top:20px;}
 .dl-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.3); display:flex; flex-direction:column; justify-content:space-between;}
 .dl-card img{width:100%;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.1);margin-bottom:12px;display:block; object-fit:cover;}
-.dl-card b{display:block;margin-bottom:10px;font-size:15px;line-height:1.3; flex-grow: 1;}
+.dl-card b{display:block;margin-bottom:10px;font-size:16px;line-height:1.3; flex-grow: 1;}
 .dl-btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;transition:background .2s; margin-top:auto;}
 .dl-btn:hover{background:#17503b}
 
@@ -147,8 +148,9 @@ footer .trees{font-size:30px;letter-spacing:6px}
 
 @media (max-width:600px){
   .downloads{grid-template-columns: 1fr;}
-  .letter { min-height: 600px; padding: 20px 15px; }
-  .letter-content { padding: 20px 15px; }
+  .letter { min-height: 550px; padding: 20px 10px; }
+  .letter-content { width: 90%; padding: 20px 15px; }
+  .letter p { font-size: 15px; }
 }
 </style>
 </head>
@@ -192,21 +194,6 @@ footer .trees{font-size:30px;letter-spacing:6px}
         <img src="template_2.jpg" alt="Сказочный бланк с подсказками">
         <b>Сказочный бланк</b>
         <a href="template_2.jpg" download="Письмо_Деду_Морозу_2.jpg" class="dl-btn">Скачать А4</a>
-    </div>
-    <div class="dl-card">
-        <img src="template_3.jpg" alt="Винтажный бланк с елкой">
-        <b>Винтажный с елкой</b>
-        <a href="template_3.jpg" download="Письмо_Деду_Морозу_3.jpg" class="dl-btn">Скачать А4</a>
-    </div>
-    <div class="dl-card">
-        <img src="template_4.jpg" alt="Бланк со снеговиком">
-        <b>Бланк со снеговиком</b>
-        <a href="template_4.jpg" download="Письмо_Деду_Морозу_4.jpg" class="dl-btn">Скачать А4</a>
-    </div>
-    <div class="dl-card">
-        <img src="template_5.jpg" alt="Бланк с санями Деда Мороза">
-        <b>Бланк с санями</b>
-        <a href="template_5.jpg" download="Письмо_Деду_Морозу_5.jpg" class="dl-btn">Скачать А4</a>
     </div>
 </div>
 </section>
