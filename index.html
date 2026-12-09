@@ -15,7 +15,6 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
 
-/* Фон: затемнение ослаблено до 30% */
 body{
   margin:0;
   color:var(--ink);
@@ -34,7 +33,6 @@ body{
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
 h1,h2,.hand{font-family:"Marck Script","Segoe Script",cursive;font-weight:400}
 
-/* Красный заголовок с белой обводкой и тенью, чтобы читался на любом фоне */
 h1{
   font-size:clamp(40px,11vw,66px);
   line-height:1.02;
@@ -45,11 +43,9 @@ h1{
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1{color:#ff8e93}}
 :root[data-theme="dark"] h1{color:#ff8e93}
 
-/* Белые заголовки с сильной тенью */
 h2{font-size:36px;line-height:1.1;margin:0 0 18px;color:#fff;text-shadow: 2px 2px 6px rgba(0,0,0,0.9);}
 p{margin:0 0 14px}
 
-/* Белый текст с усиленной тенью */
 .lead{font-size:19px;color:#ffffff;text-shadow: 2px 2px 5px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.7);}
 
 #lights{position:relative;height:54px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Cpath d='M0 6Q30 38 60 6' fill='none' stroke='%23346' stroke-width='2'/%3E%3C/svg%3E") repeat-x}
@@ -66,7 +62,6 @@ p{margin:0 0 14px}
 .btn:hover{transform:translateY(3px);box-shadow:0 3px 0 #8f1f28}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* Бумажный бланк письма */
 .letter{position:relative;background-color:var(--paper);color:var(--paper-ink);border-radius:4px;padding:30px 24px;margin:44px auto 10px;max-width:560px;text-align:left;box-shadow:0 12px 30px rgba(10,20,60,.4);border:1px solid #d5c8b8;transition:transform .3s;background-image:repeating-linear-gradient(transparent, transparent 31px, rgba(31,106,79,0.2) 31px, rgba(31,106,79,0.2) 32px);background-position:0 34px;}
 .letter:hover{transform:translateY(-2px)}
 .letter::before,.letter::after{content:"";position:absolute;left:10px;right:10px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath d='M0 4 Q5 8 10 4 T20 4' fill='none' stroke='%231f6a4f' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x}
@@ -77,10 +72,8 @@ p{margin:0 0 14px}
 .seal{position:absolute;right:20px;bottom:-22px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e04650,#9d1a24);color:#f8dfae;display:grid;place-items:center;font:700 22px Georgia,serif;box-shadow:0 4px 8px rgba(0,0,0,.35);z-index:2}
 .tag{position:absolute;left:-6px;top:-14px;background:var(--gold);color:#3b2a06;font-size:14px;padding:4px 12px;border-radius:4px;transform:rotate(-4deg);z-index:2}
 
-/* Заметка под письмом (белая с тенью) */
 .note{font-size:14px;color:#fff;text-align:center;margin-top:30px;text-shadow: 2px 2px 5px rgba(0,0,0,0.9);}
 
-/* Блок со скачиванием */
 .downloads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .dl-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.3);}
 .dl-card img{width:100%;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.1);margin-bottom:12px;display:block}
@@ -88,40 +81,43 @@ p{margin:0 0 14px}
 .dl-btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;transition:background .2s}
 .dl-btn:hover{background:#17503b}
 
-/* Прозрачные секции для фона */
 .drift{display:none}
 .snowfield{background:transparent;padding:30px 0 50px}
 
-.plans{display:grid;gap:16px}
+.plans{display:grid;gap:16px; grid-template-columns: 1fr 1fr;}
 .plan{position:relative;border-radius:14px;padding:18px 20px 18px 84px;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.3);}
 .plan .ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:38px;background:rgba(255,255,255,.22);width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
 .plan b{display:block;font-size:20px}
 .plan span{display:block;opacity:.92;font-size:15px}
 .plan .price{position:absolute;right:16px;top:12px;font:700 22px Georgia,serif}
-.p1{background:#2c6fb3}.p2{background:var(--green)}.p3{background:var(--red)}
+.p1{background:#2c6fb3}.p2{background:var(--green)}
 .hit{position:absolute;right:14px;bottom:10px;background:var(--gold);color:#3b2a06;font-size:12px;padding:2px 10px;border-radius:99px}
 .plan span{max-width:calc(100% - 60px)}
 
-/* Шаги */
 .steps{list-style:none;margin:0;padding:0}
 .steps li{display:flex;gap:14px;align-items:center;margin-bottom:14px;background:rgba(255,255,255,0.9);padding:12px;border-radius:12px;color:#1d2b4f;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
 .steps em{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#3b2a06;display:grid;place-items:center;font:700 20px Georgia,serif;font-style:normal}
 
-/* Форма */
 form{background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--red);border-radius:14px;padding:22px 20px;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
 label{display:block;font-weight:700;margin:16px 0 6px;font-size:16px}
 label small{font-weight:400;color:var(--mute)}
-input[type=text],input[type=number],textarea{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font:16px/1.4 Georgia,serif;background:var(--sky2);color:var(--ink)}
+input[type=text],input[type=number],input[type=email],input[type=tel],textarea{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font:16px/1.4 Georgia,serif;background:var(--sky2);color:var(--ink)}
 textarea{min-height:84px;resize:vertical}
 .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
 .opt input{margin-top:6px}
 #msg{margin-top:14px;color:var(--green);font-size:15px;font-weight:bold;}
 section{margin-bottom:44px}
 
-/* Подвал (белый с тенью) */
+#templates h2 {color: #ffffff !important;text-shadow: 2px 2px 6px rgba(0,0,0,0.9) !important;}
+#templates .lead {color: #ffffff !important;text-shadow: 2px 2px 5px rgba(0,0,0,0.9) !important;}
+
 footer{background:transparent;text-align:center;font-size:14px;color:#ffffff;padding:6px 20px 40px;text-shadow: 2px 2px 5px rgba(0,0,0,0.9);}
 footer .trees{font-size:30px;letter-spacing:6px}
-@media (max-width:600px){.downloads{grid-template-columns:1fr}}
+
+@media (max-width:600px){
+  .downloads{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -152,7 +148,7 @@ footer .trees{font-size:30px;letter-spacing:6px}
 
 <section id="templates">
 <h2>Скачать бланк письма</h2>
-<p class="lead" style="margin-bottom: 20px;">Пусть ребёнок напишет письмо от руки! Распечатайте бланк, ребёнок заполнит его, а вы пришлёте нам фото в Telegram.</p>
+<p class="lead" style="margin-bottom: 20px;">Пусть ребёнок напишет письмо от руки! Распечатайте бланк, ребёнок заполнит его, а вы пришлёте нам фото в письме.</p>
 <div class="downloads">
     <div class="dl-card">
         <img src="template_1.jpg" alt="Классический бланк письма">
@@ -171,23 +167,25 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <h2>Что можно выбрать</h2>
 <div class="plans">
 <div class="plan p1"><div class="ico">✉️</div><div class="price">199 ₽</div><b>Письмо-ответ</b><span>PDF с грамотой, можно распечатать</span></div>
-<div class="plan p2"><div class="ico">🎧</div><div class="price">349 ₽</div><b>Письмо и голос</b><span>Аудио от Деда Мороза и открытка с рисунком ребёнка</span><div class="hit">Выбирают чаще</div></div>
-<div class="plan p3"><div class="ico">🎬</div><div class="price">499 ₽</div><b>Видео</b><span>Минута видео: Дед Мороз «читает» письмо</span></div>
+<div class="plan p2"><div class="ico">📞</div><div class="price">349 ₽</div><b>Звонок от Деда Мороза</b><span>Личный звонок с поздравлением на ваш номер</span><div class="hit">Выбирают чаще</div></div>
 </div>
 </section>
 
 <section>
 <h2>Как это работает</h2>
 <ol class="steps">
-<li><em>1</em><span>Скачайте бланк и помогите ребёнку написать письмо (или заполните форму ниже).</span></li>
-<li><em>2</em><span>Отправьте фото письма или рисунка в Telegram.</span></li>
-<li><em>3</em><span>Оплатите заказ. Поздравление придёт в течение суток.</span></li>
+<li><em>1</em><span>Заполните форму ниже и нажмите «Отправить заявку».</span></li>
+<li><em>2</em><span>Вам на почту придет ответ с реквизитами для оплаты (СБП или карта).</span></li>
+<li><em>3</em><span>После оплаты пришлите чек и фото письма/рисунка. Поздравление придёт в течение суток. Если выбран тариф «Звонок», мы согласуем с вами время и пришлём номер Деда Мороза <b>+7 (993) 368-01-76</b>.</span></li>
 </ol>
 </section>
 
 <section id="order">
 <h2>Заказать</h2>
 <form id="f">
+<label for="clientemail">Ваша почта для связи <small>чтобы мы могли ответить</small></label>
+<input type="email" id="clientemail" required placeholder="example@mail.ru">
+
 <label for="name">Имя ребёнка <small>и как его зовут дома</small></label>
 <input type="text" id="name" required placeholder="Например: Саша, Сашенька">
 <label for="age">Возраст</label>
@@ -205,10 +203,9 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <label class="opt"><input type="checkbox" id="nogift"> Не упоминать подарки</label>
 <label>Тариф</label>
 <label class="opt"><input type="radio" name="plan" value="Письмо-ответ, 199 ₽" checked> Письмо-ответ, 199 ₽</label>
-<label class="opt"><input type="radio" name="plan" value="Письмо и голос, 349 ₽"> Письмо и голос, 349 ₽</label>
-<label class="opt"><input type="radio" name="plan" value="Видео, 499 ₽"> Видео, 499 ₽</label>
+<label class="opt"><input type="radio" name="plan" value="Звонок от Деда Мороза, 349 ₽"> Звонок от Деда Мороза, 349 ₽</label>
 <label class="opt"><input type="checkbox" id="agree" required> Согласен на обработку данных ребёнка для создания поздравления. Файлы удаляются через 30 дней.</label>
-<button class="btn" type="submit">Отправить заявку в Telegram</button>
+<button class="btn" type="submit" id="submitBtn">Отправить заявку</button>
 <div id="msg" role="status"></div>
 </form>
 </section>
@@ -218,8 +215,9 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <footer><div class="trees" aria-hidden="true">🎄 ⛄ 🎄 🎁 🎄</div>Заказы принимаются до 28 декабря. Каждое поздравление пишется вручную и проверяется перед отправкой.</footer>
 
 <script>
-// Telegram-ник без @ — при смене правится только эта строка
-var TG = "nikitka_2001";
+// Ссылка от Formspree
+var FORMSPREE_URL = "https://formspree.io/f/xrpkegke";
+
 (function(){
   var cols=["#ff5a5f","#ffd24a","#4fd08a","#5aa9ff"], L=document.getElementById("lights"), t;
   function buildLights(){
@@ -240,14 +238,56 @@ var TG = "nikitka_2001";
   var d=Math.ceil((ny-now)/864e5), c=document.getElementById("count");
   if(d>0){var m=d%10,hh=d%100;c.textContent="До Нового года "+d+" "+(hh>10&&hh<15?"дней":m==1?"день":m>1&&m<5?"дня":"дней");}
 })();
+
 document.getElementById("f").addEventListener("submit", function(e){
   e.preventDefault();
-  var v=function(id){return document.getElementById(id).value.trim();};
-  var plan=document.querySelector('input[name="plan"]:checked').value;
-  var agree=document.getElementById("agree").checked?"да":"нет";
-  var t="Заявка на поздравление от Деда Мороза\nИмя: "+v("name")+"\nВозраст: "+v("age")+"\nУвлечения: "+v("hob")+"\nГордится: "+v("pride")+"\nПодтянуть: "+v("grow")+"\nУпомянуть: "+v("fam")+"\nО письме: "+v("letter")+"\nПодарки: "+(document.getElementById("nogift").checked?"не упоминать":"можно")+"\nТариф: "+plan+"\nСогласие на обработку: "+agree;
-  document.getElementById("msg").textContent="Открываем Telegram. Отправьте сообщение и приложите фото письма или рисунка.";
-  window.open("https://t.me/"+TG+"?text="+encodeURIComponent(t),"_blank");
+  var btn = document.getElementById("submitBtn");
+  var msg = document.getElementById("msg");
+  
+  btn.textContent = "Отправляем...";
+  btn.disabled = true;
+  msg.textContent = "";
+
+  var formData = new FormData();
+  formData.append("Почта клиента", document.getElementById("clientemail").value);
+  formData.append("Имя ребёнка", document.getElementById("name").value);
+  formData.append("Возраст", document.getElementById("age").value);
+  formData.append("Увлечения", document.getElementById("hob").value);
+  formData.append("Гордится", document.getElementById("pride").value);
+  formData.append("Подтянуть", document.getElementById("grow").value);
+  formData.append("Упомянуть", document.getElementById("fam").value);
+  formData.append("О письме", document.getElementById("letter").value);
+  formData.append("Не упоминать подарки", document.getElementById("nogift").checked ? "Да" : "Нет");
+  formData.append("Тариф", document.querySelector('input[name="plan"]:checked').value);
+  formData.append("Согласие на обработку", document.getElementById("agree").checked ? "Да" : "Нет");
+
+  // Отправка через Formspree
+  fetch(FORMSPREE_URL, {
+    method: "POST",
+    body: formData,
+    headers: { 'Accept': 'application/json' }
+  })
+  .then(response => {
+    if (response.ok) {
+      msg.innerHTML = "Заявка успешно отправлена!<br><br>В ближайшее время мы пришлём реквизиты для оплаты на указанную вами почту. Пожалуйста, проверяйте папку «Спам».";
+      btn.textContent = "Заявка отправлена!";
+    } else {
+      response.json().then(data => {
+        if (Object.hasOwn(data, 'errors')) {
+          msg.textContent = data["errors"].map(error => error["message"]).join(", ");
+        } else {
+          msg.textContent = "Ошибка при отправке. Попробуйте позже или напишите нам на почту.";
+        }
+        btn.textContent = "Отправить заявку";
+        btn.disabled = false;
+      })
+    }
+  })
+  .catch(error => {
+    msg.textContent = "Ошибка сети. Проверьте интернет.";
+    btn.textContent = "Отправить заявку";
+    btn.disabled = false;
+  });
 });
 </script>
 </body>
