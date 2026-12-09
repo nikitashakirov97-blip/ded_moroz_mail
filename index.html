@@ -23,12 +23,14 @@ body{
   overflow-x:hidden;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  background-image: linear-gradient(rgba(13, 23, 51, 0.3), rgba(13, 23, 51, 0.3)), url('bg.jpg');
-  background-size: 100% auto;
-  background-position: center top;
-  background-attachment: scroll;
-  background-repeat: no-repeat;
   background-color: var(--sky1);
+  background-image: 
+    linear-gradient(to bottom, rgba(13, 23, 51, 0.4) 0%, rgba(13, 23, 51, 0.2) 40%, var(--sky1) 100%),
+    url('bg.jpg');
+  background-size: 100% auto, 100% auto;
+  background-position: center top, center top;
+  background-attachment: scroll, scroll;
+  background-repeat: no-repeat, no-repeat;
 }
 
 .wrap{max-width:720px;margin:0 auto;padding:0 20px}
@@ -91,14 +93,18 @@ p{margin:0 0 14px}
 .drift{display:none}
 .snowfield{background:transparent;padding:30px 0 50px}
 
-/* ТАРИФЫ */
+/* ТАРИФЫ (исправлено) */
 .plans{display:flex; flex-direction:column; gap:16px;}
 .plan{position:relative;border-radius:14px;padding:18px 20px 18px 84px;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column;}
 .plan .ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:38px;background:rgba(255,255,255,.22);width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
-.plan b{display:block;font-size:22px; padding-right: 80px; line-height: 1.2; margin-bottom: 4px;}
-.plan span{display:block;opacity:.92;font-size:15px; max-width: 100%; line-height: 1.4;}
-.plan .price{position:absolute;right:20px;top:18px;font:700 22px Georgia,serif;}
-.hit{position:absolute;right:20px;top:50px;background:var(--gold);color:#3b2a06;font-size:11px;padding:3px 8px;border-radius:99px;font-weight: bold; white-space: nowrap;}
+.plan b{display:block;font-size:22px; line-height: 1.2; margin-bottom: 4px;}
+
+/* Обертка для заголовка и цены, чтобы плашка не наезжала */
+.plan-header {display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;}
+.plan .price{font:700 22px Georgia,serif; white-space: nowrap;}
+.plan span{display:block;opacity:.92;font-size:15px; max-width: 100%; line-height: 1.4; padding-right: 10px;}
+.hit{background:var(--gold);color:#3b2a06;font-size:11px;padding:3px 8px;border-radius:99px;font-weight: bold; white-space: nowrap; display: inline-block;}
+
 .p1{background:#2c6fb3}.p2{background:var(--green)}
 
 .steps{list-style:none;margin:0;padding:0}
@@ -183,17 +189,23 @@ footer .trees{font-size:30px;letter-spacing:6px}
 <div class="plans">
   <div class="plan p1">
     <div class="ico">✉️</div>
-    <div class="price">199 ₽</div>
-    <b>Письмо-ответ</b>
+    <div class="plan-header">
+      <b>Письмо-ответ</b>
+      <div class="price">199 ₽</div>
+    </div>
     <span>PDF-файл с красивой грамотой. Вы сможете распечатать его и положить под ёлку.</span>
   </div>
   
   <div class="plan p2">
     <div class="ico">📞</div>
-    <div class="price">349 ₽</div>
-    <b>Звонок Деду Морозу</b>
+    <div class="plan-header">
+      <b>Звонок Деду Морозу</b>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;">
+        <div class="price">349 ₽</div>
+        <div class="hit">Выбирают чаще</div>
+      </div>
+    </div>
     <span>В назначенное время ребёнок звонит по номеру и слушает личное аудиопоздравление от Деда Мороза с его именем.</span>
-    <div class="hit">Выбирают чаще</div>
   </div>
 </div>
 </section>
